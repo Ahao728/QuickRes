@@ -7,5 +7,5 @@ using System.Reflection;
 [assembly: AssemblyDescription("Lightweight open-source Windows display resolution, refresh rate, DPI & orientation switcher.")]
 [assembly: AssemblyProduct("QuickRes")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Ahao728 (MIT License)")]
-[assembly: AssemblyVersion("2.4.0.0")]
-[assembly: AssemblyFileVersion("2.4.0.0")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]

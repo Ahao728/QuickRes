@@ -707,7 +707,7 @@ namespace QuickRes.UI
             });
             brand.Children.Add(new TextBlock
             {
-                Text = "v2.4",
+                Text = "v1.0",
                 FontSize = 12,
                 Foreground = Theme.Brush(_p.TextMuted),
                 Margin = new Thickness(8, 2, 0, 0),
