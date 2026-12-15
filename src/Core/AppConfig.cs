@@ -114,7 +114,7 @@ namespace QuickRes.Core
 
         public AppConfig()
         {
-            ConfigVersion = 2;
+            ConfigVersion = 3;
             RunInBackground = false;
             AskOnClose = true;
             ConfirmBeforeKeep = true;
@@ -146,7 +146,11 @@ namespace QuickRes.Core
             if (ConfigVersion < 2)
             {
                 AskOnClose = true;
-                ConfigVersion = 2;
+            }
+            if (ConfigVersion < 3)
+            {
+                AutoHideOnBlur = false;
+                ConfigVersion = 3;
             }
             if (Presets == null) Presets = new List<DisplayPreset>();
             if (OpenHotkeyKey == 0)

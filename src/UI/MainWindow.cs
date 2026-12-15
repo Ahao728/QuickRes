@@ -153,7 +153,11 @@ namespace QuickRes.UI
             {
                 if (!_isModalOpen && !_isSettingsOpen && _recordingSlot < 0 && ConfigStore.Current.AutoHideOnBlur)
                 {
-                    Close();
+                    // Never terminate the app on focus loss (e.g., pressing Windows key / Alt+Tab).
+                    if (ConfigStore.Current.RunInBackground)
+                        Close();
+                    else
+                        WindowState = WindowState.Minimized;
                 }
             };
 
@@ -1177,7 +1181,7 @@ namespace QuickRes.UI
 
             secGeneral.Children.Add(CreateSettingSwitchRow(
                 Strings.T("点击窗口外部自动收起", "Auto-hide on Focus Loss"),
-                Strings.T("开启后点击桌面其他位置将自动关闭或隐藏面板", "Dismiss window when clicking outside"),
+                Strings.T("后台模式隐藏至托盘，普通模式最小化至任务栏（不会退出软件）", "Hide to tray in background mode, or minimize to taskbar"),
                 ConfigStore.Current.AutoHideOnBlur,
                 enabled =>
                 {
