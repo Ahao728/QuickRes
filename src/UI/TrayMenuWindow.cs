@@ -82,8 +82,10 @@ namespace QuickRes.UI
             border.Child = stack;
             Content = border;
 
+            bool isClosing = false;
+            Closing += (s, e) => { isClosing = true; };
             SourceInitialized += (s, e) => PositionNearCursor();
-            Deactivated += (s, e) => { try { Close(); } catch { } };
+            Deactivated += (s, e) => { if (!isClosing) { try { Close(); } catch { } } };
         }
 
         private static Button CreateMenuButton(string text, Style style, bool bold)

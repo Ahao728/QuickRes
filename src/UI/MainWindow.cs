@@ -28,6 +28,7 @@ namespace QuickRes.UI
         private int _selectedMonitorIndex = 0;
         private string _ratioFilter = "ALL";
         private bool _isModalOpen = false;
+        private bool _isClosing = false;
         private bool _isSettingsOpen = false;
         private bool _isMaximizedCustom = false;
         private Rect _restoreBounds;
@@ -149,9 +150,10 @@ namespace QuickRes.UI
                     FocusSearchBox();
                 }
             };
+            Closing += (s, e) => { _isClosing = true; };
             Deactivated += (s, e) =>
             {
-                if (!_isModalOpen && !_isSettingsOpen && _recordingSlot < 0 && ConfigStore.Current.AutoHideOnBlur)
+                if (!_isClosing && !_isModalOpen && !_isSettingsOpen && _recordingSlot < 0 && ConfigStore.Current.AutoHideOnBlur)
                 {
                     // Never terminate the app on focus loss (e.g., pressing Windows key / Alt+Tab).
                     if (ConfigStore.Current.RunInBackground)
